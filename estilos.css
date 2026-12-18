@@ -1,0 +1,212 @@
+:root {
+  --tinta: #1a1a1a;
+  --planta: #8fd16a;
+  --fuego: #ff9a4d;
+  --agua: #6cc0f0;
+  --nota: #fff06b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f6e94c;
+  color: var(--tinta);
+  font: 1.25rem/1.4 "Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+}
+
+h1, h2, p { margin: 0; }
+h1, h2, .num, .region, .nota, .baja {
+  font-family: "Gochi Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+  font-weight: 400;
+}
+
+.sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+/* Portada */
+.portada {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 6% 72px;
+  text-align: left;
+}
+
+.bola {
+  width: 84px;
+  height: 84px;
+  display: block;
+  transform: rotate(-12deg);
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 8vw, 4.6rem);
+  line-height: 1.02;
+  transform: rotate(-1.5deg);
+  margin-bottom: 22px;
+}
+
+.portada p:not(.baja) {
+  max-width: 34ch;
+  font-size: 1.4rem;
+}
+
+.baja {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 1.5rem;
+  text-decoration: underline wavy;
+  text-underline-offset: 6px;
+  transform: rotate(2deg);
+}
+
+/* Cada pokémon ocupa su propia franja */
+.slot {
+  padding: 56px 6%;
+  border-top: 5px solid var(--tinta);
+  background: var(--color);
+}
+.planta { --color: var(--planta); }
+.fuego  { --color: var(--fuego); }
+.agua   { --color: var(--agua); }
+
+.slot-in {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.slot:nth-of-type(even) .slot-in { flex-direction: row-reverse; }
+
+.foto {
+  position: relative;
+  flex: 0 0 340px;
+}
+
+.blob {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #fff;
+  border: 5px solid var(--tinta);
+  border-radius: 58% 42% 51% 49% / 46% 55% 45% 54%;
+  box-shadow: 9px 9px 0 var(--tinta);
+  overflow: hidden;
+  transform: rotate(-3deg);
+}
+
+.slot:nth-of-type(even) .blob {
+  transform: rotate(4deg);
+  border-radius: 44% 56% 40% 60% / 55% 42% 58% 45%;
+}
+
+.blob img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.num {
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  background: #fff;
+  border: 3px solid var(--tinta);
+  padding: 2px 12px;
+  font-size: 1.5rem;
+  transform: rotate(-7deg);
+}
+
+.slot:nth-of-type(even) .num {
+  left: auto;
+  right: -8px;
+  transform: rotate(6deg);
+}
+
+.texto { flex: 1; }
+
+.region {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.tipo {
+  width: 38px;
+  height: 38px;
+  padding: 5px;
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  transform: rotate(8deg);
+}
+
+.desc { max-width: 32ch; }
+
+.nota {
+  display: inline-block;
+  max-width: 24ch;
+  margin-top: 22px;
+  padding: 10px 14px;
+  background: var(--nota);
+  border: 3px solid var(--tinta);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  transform: rotate(-2.5deg);
+}
+
+.slot:nth-of-type(even) .nota { transform: rotate(2deg); }
+
+/* Cierre */
+.cierre {
+  padding: 64px 6% 80px;
+  border-top: 5px solid var(--tinta);
+  background: #f6e94c;
+  text-align: center;
+}
+
+.cierre h2 {
+  display: block;
+  transform: rotate(-1deg);
+  margin-bottom: 8px;
+}
+
+.cierre p { font-size: 1.4rem; }
+
+a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .slot { padding: 44px 7%; }
+  .slot-in,
+  .slot:nth-of-type(even) .slot-in {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 34px;
+  }
+  .foto { flex: none; width: min(300px, 82%); }
+  .slot:nth-of-type(even) .foto { align-self: flex-end; }
+}
+
+@media print {
+  body { print-color-adjust: exact; }
+  .slot { break-inside: avoid; }
+}
